@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 25% 97%;
+    --foreground: 220 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    --primary: 230 60% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 230 80% 65%;
+
+    --secondary: 240 20% 92%;
+    --secondary-foreground: 220 15% 15%;
+
+    --muted: 220 15% 95%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 280 60% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 145 65% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 230 60% 55%;
+
+    --radius: 0.75rem;
+
+    --chart-1: 230 60% 55%;
+    --chart-2: 280 60% 60%;
+    --chart-3: 145 65% 45%;
+    --chart-4: 0 75% 55%;
+    --chart-5: 40 80% 55%;
+  }
+
+  .dark {
+    --background: 225 30% 8%;
+    --foreground: 220 15% 95%;
+
+    --card: 225 25% 12%;
+    --card-foreground: 220 15% 95%;
+
+    --popover: 225 25% 12%;
+    --popover-foreground: 220 15% 95%;
+
+    --primary: 230 70% 60%;
+    --primary-foreground: 225 30% 8%;
+    --primary-glow: 230 85% 70%;
+
+    --secondary: 225 20% 18%;
+    --secondary-foreground: 220 15% 95%;
+
+    --muted: 225 20% 16%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 280 65% 65%;
+    --accent-foreground: 225 30% 8%;
+
+    --success: 145 70% 50%;
+    --success-foreground: 225 30% 8%;
+
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 225 30% 8%;
+
+    --border: 225 20% 20%;
+    --input: 225 20% 20%;
+    --ring: 230 70% 60%;
+
+    --chart-1: 230 70% 60%;
+    --chart-2: 280 65% 65%;
+    --chart-3: 145 70% 50%;
+    --chart-4: 0 80% 60%;
+    --chart-5: 40 85% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+  }
+
+  .gradient-chart {
+    background: linear-gradient(180deg, hsl(var(--primary) / 0.1), transparent);
+  }
+
+  .glass-card {
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .pulse-success {
+    animation: pulse-success 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .pulse-danger {
+    animation: pulse-danger 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-success {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+      box-shadow: 0 0 20px hsl(var(--success) / 0.5);
+    }
+  }
+
+  @keyframes pulse-danger {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+      box-shadow: 0 0 20px hsl(var(--destructive) / 0.5);
+    }
+  }
+}
